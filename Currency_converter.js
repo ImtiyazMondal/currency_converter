@@ -7,6 +7,7 @@ const btn = document.querySelector("form button");
 const fromCurr = document.querySelector(".from select");
 const toCurr = document.querySelector(".to select");
 const msg = document.querySelector(".msg");
+const refreshBtn = document.querySelector("#refresh-btn");
 
 //Creating currency dropdown options
 for(let select of dropdowns){
@@ -14,8 +15,7 @@ for(let select of dropdowns){
         let newOption = document.createElement("option");//This creates a new HTML option element
         newOption.innerText=currCode;//This sets the visible text of the option.
         newOption.value = currCode;//This sets the value of the option.
-        //like---<option value="USD">USD</option>
-        
+       
 
         //Setting default currencies
         if(select.name == "from" && currCode === "USD"){
@@ -63,14 +63,14 @@ const updateFlag = (element) => {
    let countryCode = countryList[currCode];//countryList object maps currency codes to country codes.
    let newSrc = `https://flagsapi.com/${countryCode}/flat/64.png`;
    let img = element.parentElement.querySelector("img");//It finds the image inside .select-container
-   img.src = newSrc;//his changes the image source.
+   img.src = newSrc;
 
 };
 
 //Button click event
 btn.addEventListener("click", (evt) =>{
     evt.preventDefault();//prevents that default form submission behavior.
-    updateExchangeRate();//This calls your conversion function.
+    updateExchangeRate();//This calls the conversion function.
 
 });
 
@@ -79,7 +79,23 @@ btn.addEventListener("click", (evt) =>{
 window.addEventListener("load",() => {//When webpage finishes loading, this code automatically calls:
     updateFlag(fromCurr);
     updateFlag(toCurr);
-    updateExchangeRate();//Because you don't want the user to see an empty conversion result when the webpage first opens.
-//You want to display the default conversion immediately.
-    
+    updateExchangeRate();
+});
+
+refreshBtn.addEventListener("click", () => {
+
+    // Reset amount
+    document.querySelector(".amount input").value = "100";
+
+    // Reset currencies
+    fromCurr.value = "USD";
+    toCurr.value = "INR";
+
+    // Update flags
+    updateFlag(fromCurr);
+    updateFlag(toCurr);
+
+    // Update exchange rate
+    updateExchangeRate();
+
 });

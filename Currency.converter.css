@@ -106,11 +106,30 @@ form button {
     cursor: pointer;
     width: 100%;
 }
+#refresh-btn {
+    display: block;
+    width: 100%;
+    max-width: 120px;
+    height: 2.5rem;
+    margin: 12px auto 0;
 
+    background-color: rgb(127, 208, 208);
+    color: #091827;
 
-/* =================================
-   RESPONSIVE DESIGN
-================================= */
+    font-size: 1rem;
+    cursor: pointer;
+    border-radius: 0.75rem;
+
+    transition: 0.3s;
+}
+
+#refresh-btn:hover {
+    background-color: #65baba;
+}
+
+/* 
+   RESPONSIVE DESIGN :-------------------------
+ */
 
 /* Tablets and smaller laptops */
 @media screen and (max-width: 768px) {
